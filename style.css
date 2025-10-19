@@ -1,0 +1,58 @@
+:root {
+    --green: hwb(135 2% 21%);
+    --white: #ffffff;
+    --black: #000000;
+    --grey: #d3d0d0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background: var(--white);
+    color: var(--black);
+    font-size: 1.2rem;
+}
+
+.main-section {
+    width: 80%;
+    height: 100vh;
+    margin: 1rem auto;
+    max-width: 1000px;
+    border: 5px var(--black) solid;
+    padding: 5rem;
+}
+
+.content-section {
+    border-bottom: 2px var(--black) solid;
+    padding: 2rem 0;
+}
+
+.display {
+    display: inline;
+    float: right;
+}
+
+#result {
+    color: var(--green);
+    border-bottom: 1px var(--black) solid;
+}
+
+#calcButton {
+    color: var(--black);
+    background-color: var(--grey);
+    padding: 1rem;
+    border: 2px var(--black) solid;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+    margin-right: 0;
+    margin-left: auto;
+    cursor: pointer;
+    display: block;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js"></script>
+    <title>Interest Calculator</title>
+  </head>
+  <body>
+    <main class="main-section">
+      <h1>Interest Calculator</h1>
+      <section class="content-section">
+        <form class="calculator">
+          <legend for="baseAmountId">Base Amount:</legend>
+          <input type="text" name="baseAmount" id="baseAmountId" />
+          <br />
+          <legend for="depositId">Regular Deposit:</legend>
+          <input type="text" name="deposit" id="depositId" />
+          <br />
+          <legend for="interestId">Interest (%):</legend>
+          <input type="text" name="interest" id="interestId" />
+          <br />
+          <legend for="intervalId">Annual Interval:</legend>
+          <input type="number" name="interval" id="intervalId" />
+          <br />
+          <legend for="yearsId">Year(s):</legend>
+          <input type="number" name="years" id="yearsId" />
+          <div class="display">Result: <span id="result"></span></div>
+          <br />
+          <button id="calcButton" type="submit">Calculate</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
