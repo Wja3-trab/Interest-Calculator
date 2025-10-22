@@ -5,7 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const interestInput = document.getElementById('interestId');
     const intervalInput = document.getElementById('intervalId');
     const yearsInput = document.getElementById('yearsId');
-    const resultSpan = document.getElementById('result');
+    const chartElem = document.getElementById('myChart');
+    const bfiCell = document.getElementById('bfi');
+    const totalCell = document.getElementById('total');
+    const procentCell = document.getElementById('procent');
 
     calculator.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -23,7 +26,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const totalPeriods = intervalAmount * years;
         const periodicRate = interest / intervalAmount;
+        const bfiValue = totalPeriods * deposit + baseAmount;
         const result = Math.round((baseAmount * Math.pow(1 + periodicRate, totalPeriods) + (deposit * ((Math.pow(1 + periodicRate, totalPeriods) - 1) / periodicRate))) * 100) / 100.0;
-        resultSpan.textContent = result;
-    })
+
+        bfiCell.textContent = bfiValue;
+        totalCell.textContent = result;
+        const procentValue = Math.round(((result - bfiValue) / bfiValue) * 10000) / 100.0;
+        procentCell.textContent = `${procentValue} %`;
+
+        drawChart([bfiValue, result]);
+    });
+
+    const drawChart = (arr) => {
+        chartElem.style.display = 'block';
+        const ctx = chartElem.getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Before Interest', 'Total'],
+                datasets: [{
+                    label: 'Gains',
+                    data: arr,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: true
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
 });

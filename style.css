@@ -17,11 +17,12 @@ body {
     background: var(--white);
     color: var(--black);
     font-size: 1.2rem;
+    box-sizing: border-box;
 }
 
 .main-section {
     width: 80%;
-    height: 100vh;
+    height: auto;
     margin: 1rem auto;
     max-width: 1000px;
     border: 5px var(--black) solid;
@@ -38,9 +39,11 @@ body {
     float: right;
 }
 
-#result {
-    color: var(--green);
-    border-bottom: 1px var(--black) solid;
+#result, th, td {
+    border: 3px var(--black) solid;
+    border-collapse: collapse;
+    text-align: center;
+    padding: 1rem;
 }
 
 #calcButton {
@@ -55,4 +58,8 @@ body {
     margin-left: auto;
     cursor: pointer;
     display: block;
+}
+
+#myChart {
+    display: none;
 }

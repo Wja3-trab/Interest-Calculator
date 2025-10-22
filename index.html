@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>Interest Calculator</title>
   </head>
   <body>
@@ -26,10 +27,25 @@
           <br />
           <legend for="yearsId">Year(s):</legend>
           <input type="number" name="years" id="yearsId" />
-          <div class="display">Result: <span id="result"></span></div>
-          <br />
           <button id="calcButton" type="submit">Calculate</button>
         </form>
+        <canvas id="myChart" width="400" height="400"></canvas>
+        <table id="result">
+          <thead>
+            <tr>
+              <th>Before interest</th>
+              <th>After interest</th>
+              <th>Profit %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="bfi">0.00</td>
+              <td id="total">0.00</td>
+              <td id="procent">0.00%</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
     </main>
   </body>
